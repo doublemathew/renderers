@@ -312,7 +312,10 @@ class Qwen38RendererConfig(BaseRendererConfig):
     image_cache_max: int = 256
     """See :class:`Qwen35RendererConfig.image_cache_max`."""
 
-    _internal_fields = frozenset({"image_cache_max"})
+    require_tool_call: bool = False
+    """See :class:`Qwen35RendererConfig.require_tool_call`."""
+
+    _internal_fields = frozenset({"image_cache_max", "require_tool_call"})
 
     @model_validator(mode="after")
     def _check_thinking_retention(self):

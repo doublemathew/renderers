@@ -4,7 +4,11 @@ import pytest
 from transformers import AutoTokenizer
 
 from renderers import create_renderer
-from renderers.configs import Qwen35RendererConfig, Qwen36RendererConfig
+from renderers.configs import (
+    Qwen35RendererConfig,
+    Qwen36RendererConfig,
+    Qwen38RendererConfig,
+)
 
 
 @pytest.fixture(scope="module")
@@ -29,7 +33,9 @@ MESSAGES = [
 ]
 
 
-@pytest.mark.parametrize("config_cls", [Qwen35RendererConfig, Qwen36RendererConfig])
+@pytest.mark.parametrize(
+    "config_cls", [Qwen35RendererConfig, Qwen36RendererConfig, Qwen38RendererConfig]
+)
 def test_required_instruction_and_default_compatibility(tokenizer, config_cls):
     default = create_renderer(tokenizer, config_cls())
     explicit_default = create_renderer(tokenizer, config_cls(require_tool_call=False))

@@ -109,6 +109,11 @@ Each break fragments a rollout into multiple training samples — every fragment
 
 ## Typed renderer configs
 
+Qwen3.5/3.6/3.8 configs accept `require_tool_call=True` to require a function
+call in each response when tools are provided, retaining optional reasoning
+before the call. This changes prompt instructions only, before token attribution;
+it does not constrain decoding. The default `False` preserves the native template.
+
 Each renderer accepts a typed pydantic config at construction. Some fields mirror chat-template kwargs; others configure renderer-only behavior such as image caching, parsers, or Harmony preamble construction. `create_renderer` and `create_renderer_pool` take one positional `config` argument and an optional keyword-only `chat_template_kwargs` mapping:
 
 ```python
