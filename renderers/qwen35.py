@@ -76,6 +76,16 @@ _TOOLS_INSTRUCTIONS = (
 )
 
 
+_REQUIRED_TOOLS_INSTRUCTIONS = _TOOLS_INSTRUCTIONS.replace(
+    "If you choose to call a function ONLY reply",
+    "You MUST call a function in every response. Reply",
+).replace(
+    "\n- If there is no function call available, answer the question like normal"
+    " with your current knowledge and do not tell the user about function calls",
+    "",
+)
+
+
 # Per-model ``enable_thinking`` default, applied when the renderer config
 # leaves it ``None``. The Qwen3.5 family ships two chat-template variants
 # that differ only in the polarity of the gated thinking branch:
@@ -522,7 +532,14 @@ class Qwen35Renderer:
             for tool in tools:
                 segments.append(("\n" + json.dumps(tool, ensure_ascii=False), False))
             segments.append((_TOOLS_FOOTER, False))
-            segments.append((_TOOLS_INSTRUCTIONS, False))
+            segments.append(
+                (
+                    _REQUIRED_TOOLS_INSTRUCTIONS
+                    if self.config.require_tool_call
+                    else _TOOLS_INSTRUCTIONS,
+                    False,
+                )
+            )
             if first_is_system:
                 sys_content = self._render_content(messages[0].get("content")).strip()
                 if sys_content:

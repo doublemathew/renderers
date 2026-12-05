@@ -233,7 +233,11 @@ class Qwen35RendererConfig(BaseRendererConfig):
     """FIFO bound on the per-renderer image processor cache. Renderer-
     internal — not a Jinja chat-template kwarg."""
 
-    _internal_fields = frozenset({"image_cache_max"})
+    require_tool_call: bool = False
+    """Require a function call in the tool scaffold instead of offering a text-only
+    response. Prompt instruction only; does not constrain generation."""
+
+    _internal_fields = frozenset({"image_cache_max", "require_tool_call"})
 
 
 class Qwen36RendererConfig(BaseRendererConfig):
@@ -258,7 +262,11 @@ class Qwen36RendererConfig(BaseRendererConfig):
     image_cache_max: int = 256
     """See :class:`Qwen35RendererConfig.image_cache_max`."""
 
-    _internal_fields = frozenset({"image_cache_max"})
+    require_tool_call: bool = False
+    """Require a function call in the tool scaffold instead of offering a text-only
+    response. Prompt instruction only; does not constrain generation."""
+
+    _internal_fields = frozenset({"image_cache_max", "require_tool_call"})
 
     @model_validator(mode="after")
     def _check_thinking_retention(self):
